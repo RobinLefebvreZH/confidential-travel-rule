@@ -20,3 +20,6 @@ cache/
 .DS_Store
 .idea/
 .vscode/
+
+# Foundry
+broadcast/

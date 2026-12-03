@@ -10,7 +10,12 @@ Only primary or highly reputable sources are used: official legal portals, regul
 | 21 Analytics, TRP documentation | Swiss implementation notes | [https://docs.21analytics.ch/6.0.0/trp.html](https://docs.21analytics.ch/6.0.0/trp.html) |
 | Circom | Circuit language planned for the completeness proof. GPL-3.0 compiler | [https://github.com/iden3/circom](https://github.com/iden3/circom) |
 | Semaphore | Reference for audited Circom circuits | [https://github.com/semaphore-protocol/semaphore](https://github.com/semaphore-protocol/semaphore) |
-| Node.js crypto module | AES-256-GCM, SHA-256, Ed25519 and secure randomness, backed by OpenSSL; no third-party crypto code | [https://nodejs.org/api/crypto.html](https://nodejs.org/api/crypto.html) |
+| Node.js crypto module | AES-256-GCM, X25519, ML-KEM-768 (`encapsulate`, from Node.js 24.7), HKDF, SHA-256, Ed25519 and secure randomness, backed by OpenSSL | [https://nodejs.org/api/crypto.html](https://nodejs.org/api/crypto.html) |
+| NIST FIPS 203 (13 August 2024) | ML-KEM, the post-quantum KEM used for the messages | [https://csrc.nist.gov/pubs/fips/203/final](https://csrc.nist.gov/pubs/fips/203/final) |
+| NIST SP 800-227 (September 2025) | Recommendations for KEMs; section 4.6 on composite KEMs and key combiners | [https://csrc.nist.gov/pubs/sp/800/227/final](https://csrc.nist.gov/pubs/sp/800/227/final) |
+| RFC 9180 (HPKE) | DHKEM(X25519, HKDF-SHA256) | [https://www.rfc-editor.org/rfc/rfc9180](https://www.rfc-editor.org/rfc/rfc9180) |
+| RFC 8032 | Ed25519 signatures on receipts | [https://www.rfc-editor.org/rfc/rfc8032](https://www.rfc-editor.org/rfc/rfc8032) |
+| forge-std v1.17.0 and Foundry | Contract tests, deployment script and `cast`, which signs with encrypted keystores. MIT or Apache-2.0 | [https://github.com/foundry-rs/forge-std](https://github.com/foundry-rs/forge-std) |
 | Fedlex | Official publication platform of Swiss federal law; source of every Swiss legal text | [https://www.fedlex.admin.ch/](https://www.fedlex.admin.ch/) |
 | EUR-Lex | Official portal of EU law; source of every EU legal text | [https://eur-lex.europa.eu/](https://eur-lex.europa.eu/) |
 | Apache License 2.0 | Licence of this repository | [https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
@@ -20,6 +25,6 @@ Only primary or highly reputable sources are used: official legal portals, regul
 
 ## Licence compatibility
 
-Own code is Apache-2.0. CMTA libraries are MPL-2.0 (file-level copyleft): they are used unmodified as dependencies. If one of their files is ever modified, that file stays under MPL-2.0 and its source must be published. MIT and Apache-2.0 dependencies are compatible as they are.
+Own code is Apache-2.0. There is no npm dependency; forge-std (MIT or Apache-2.0) is used for contract tests and deployment only. Circom's compiler is GPL-3.0 and would be used as a tool only, when the circuit is written.
 
-All links were checked on 2 December 2026.
+All links were checked on 3 December 2026.

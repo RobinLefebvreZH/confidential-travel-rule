@@ -16,38 +16,88 @@ A working proof of concept on Ethereum Sepolia, then a limited mainnet proof of 
 
 ## What is in this repository
 
-- `src/completeness.js`: completeness checks for Art. 10 AMLO-FINMA and Art. 14 of Regulation (EU) 2023/1113 on IVMS101-shaped messages.
-- `src/commitment.js`: salted commitment and the anchor record linking it to the transaction hash.
-- `circuits/README.md`: specification of the future zero-knowledge completeness circuit.
+- `src/completeness.js`: completeness checks for Art. 10 GwV-FINMA and Art. 14 of Regulation (EU) 2023/1113 on IVMS101-shaped messages.
+- `src/exchange.js`: the exchange. The originator refuses an incomplete message, commits to it with a secret salt and encrypts it for the receiving institution only. The receiver opens it, checks it under its own rules and signs a receipt (Ed25519) that names missing fields but holds no personal data. The auditor checks receipts against what is anchored on-chain.
+- `src/kem.js`: end-to-end encryption with X25519 and ML-KEM-768 combined, from Node.js, the same code as project 09.
+- `src/commitment.js`: salted commitment of the message.
+- `contracts/TravelRuleAnchor.sol`: about 40 lines; links each transaction hash to the commitment of its message.
+- `app/`: a local interface (Node.js, no framework) for the originator, the receiver and the auditor.
+- `test/`: tests of the checks, encryption, receipts and audit; `test/foundry`: tests of the contract.
 
 ## What is deliberately not here (yet)
 
-- The transport layer. TRP (OpenVASP Association) stays the protocol; this project adds encryption, commitments and proofs on top.
-- Sanctions screening, which needs fuzzy matching and human review and stays with the beneficiary institution on decrypted data.
-- The circuit itself, to be written in Circom and audited.
+- The zero-knowledge proof of completeness ([circuits/README.md](circuits/README.md)). The pilot uses the receiver's signed receipt instead (see Design decisions).
+- The transport layer. TRP (OpenVASP Association) stays the protocol; this project adds encryption, commitments and receipts on top.
+- Sanctions screening, which needs fuzzy matching and human review and stays with the receiving institution on decrypted data.
+- Legal persons as originators, and transfers to or from self-hosted wallets.
 
 ## Layout
 
 ```
-src/                  completeness checks and commitments (own code, Apache-2.0)
+src/                  checks, encryption, exchange and commitments (own code, Apache-2.0)
+contracts/            TravelRuleAnchor.sol (own code)
+script/Deploy.s.sol   Sepolia deployment (Foundry)
+app/                  local interface
 circuits/             specification of the zero-knowledge circuit (not implemented)
-test/                 tests with synthetic messages
-docs/                 architecture, legal basis, sources, open questions
+test/                 JavaScript tests; test/foundry: contract tests
+deployments/          address of the Sepolia deployment, written on first start
+docs/                 architecture, legal basis, sources, open questions, pilot plan
 ```
 
 ## Quick start
 
-Requires Node.js 22 or later. No dependency to install.
+Requires **Node.js 24.7 or later** (ML-KEM-768 in `node:crypto`; with nvm: `nvm install 24`), and [Foundry](https://getfoundry.sh/) for the contract. No npm dependency.
 
 ```bash
 git clone https://github.com/RobinLefebvreZH/10-confidential-travel-rule.git
 cd 10-confidential-travel-rule
+git submodule update --init --depth 1
 npm test
+forge test
+npm run ui
 ```
+
+`npm run ui` works without any setting: messages, checks and receipts run locally, without transfers. It prints `http://127.0.0.1:8792`. From that page:
+
+1. **check completeness** (originator): the Swiss rule, plus the EU rule when the receiver is in Germany. Empty a few fields to see the difference;
+2. **encrypt and send the message**: refused if incomplete under Swiss law; otherwise committed and encrypted for the receiving institution;
+3. **open and answer** (receiver): decrypts, checks under its own rules and signs a receipt, accepted or rejected. The message is shown once and never stored in clear;
+4. **send the transfer and anchor** (originator, with Sepolia): only after an accepted receipt. A real Sepolia test transfer, then the commitment anchored with its transaction hash;
+5. **audit all transfers** (auditor): checks each receipt's signature and decision, the anchored commitment and the transaction, without decrypting anything.
+
+### Sepolia
+
+Three Foundry keystores: the owner of the anchor (the originator institution), the wallet that sends the test transfers, and the wallet that receives them. The pilot reuses those of the other projects. Then:
+
+```bash
+cp .env.example .env
+forge script script/Deploy.s.sol --rpc-url sepolia --account pilot-admin --broadcast --slow --skip-simulation --with-gas-price 100000 --priority-gas-price 10000
+npm run ui
+```
+
+Fill in `SEPOLIA_RPC_URL` in `.env` first (the same Alchemy URL as the other pilots). The sending wallet needs a little Sepolia ETH; each transfer moves at most 0.001. At startup, the interface asks for the keystore passwords and checks that the first account owns the anchor. If the anchoring fails after the transfer was sent, the same button anchors it later without sending a second transfer.
+
+## Design decisions
+
+- **Signed receipt now, zero-knowledge proof later.** The receiving institution must read the message anyway, so its signed statement that the message was complete is a strong and simple proof for an auditor. A zero-knowledge circuit would make even that trust unnecessary, but it is new cryptographic code that needs a trusted setup and an audit. It stays the next step, specified in `circuits/README.md`.
+- **Message before money.** The transfer can only be sent once the receiver has accepted the message. Art. 14 para. 4 TFR allows the information to travel before or at the same time as the transfer; sending it first lets the receiver refuse in time.
+- **Swiss rule binds the sender, each receiver applies its own.** The originator refuses a message incomplete under Art. 10 GwV-FINMA and warns when the EU rule will not be met; a receiver in the EU applies Art. 14 TFR and rejects what it lacks.
+- **Hybrid encryption.** Travel rule data must be kept for ten years (Art. 7 GwG); X25519 and ML-KEM-768 together protect it against later decryption by a quantum computer.
+- **Only a salted commitment on-chain.** It links the message to the transaction without revealing it, even to someone who guesses names, because the salt is secret.
+- **No own cryptography.** AES-256-GCM, X25519, ML-KEM-768, HKDF, SHA-256 and Ed25519 come from Node.js (OpenSSL). No npm dependency at all.
 
 ## Configuration
 
-Copy `.env.example` to `.env` if you need local settings. `.env` is ignored by git and must never contain a private key or any other secret value. See [SECURITY.md](SECURITY.md).
+Copy `.env.example` to `.env` only for Sepolia. `.env` is ignored by git and must never contain a private key or any other secret value; keys stay in Foundry's encrypted keystore and passwords are typed at startup. See [SECURITY.md](SECURITY.md).
+
+## Known limitations
+
+- **The receipt is only as trustworthy as the receiver.** A receiver could sign "accepted" for an incomplete message. The zero-knowledge proof would remove that trust; until then, the receipt binds the receiver legally rather than mathematically.
+- **The auditor cannot check that the message matches the transfer** (same addresses, same amount) without reading it. This is item 2 and 3 of the planned circuit.
+- **Both institutions run on one computer in the pilot.** Their keys sit in `~/.local/share/confidential-travel-rule/keys` (owner-only, excluded from Time Machine on macOS). Public keys are exchanged out of band here; in practice through TRP and a trusted directory.
+- **IVMS101 2020 field names.** IVMS101.2023 exists and the mapping should be checked against it.
+- **EU rule for EU member states only.** EEA states outside the EU (Liechtenstein, Norway, Iceland) are treated as non-EU until the Regulation's status there is checked.
+- **Public metadata.** Transfers on Sepolia are public, as on any public chain; the anchor adds only that a message existed for each.
 
 ## Legal basis
 

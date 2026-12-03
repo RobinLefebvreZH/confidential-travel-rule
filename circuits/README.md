@@ -1,5 +1,7 @@
 # Completeness circuit (not implemented yet)
 
+Until it exists, the pilot relies on the receiving institution's signed receipt (`src/exchange.js`, README, Design decisions).
+
 This folder will hold the zero-knowledge circuit that proves, without revealing the message, that:
 
 1. the mandatory fields required by Art. 10 GwV-FINMA (and, where relevant, Art. 14 of Regulation (EU) 2023/1113) are present and non-empty;

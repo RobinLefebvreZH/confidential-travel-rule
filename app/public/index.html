@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session-token" content="__TOKEN__">
+  <title>Confidential Travel Rule Pilot</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <span class="name">Confidential Travel Rule Pilot</span>
+    <nav><a href="#public">public view</a><a href="#originator">originator</a><a href="#beneficiary">beneficiary</a><a href="#auditor">auditor</a></nav>
+  </header>
+
+  <main>
+    <p class="lead">Who sends crypto-assets to whom must travel with the transfer, to the receiving institution and to nobody else. <span class="q">The message is encrypted end to end, the receiver signs that it was complete, and an auditor can check every transfer without reading a single message.</span></p>
+    <p class="sub">Art. 10 GwV-FINMA · Art. 14 Regulation (EU) 2023/1113 · IVMS101 · X25519 + ML-KEM-768 · Sepolia test network · synthetic data only · not audited</p>
+
+    <section id="public">
+      <h2>Public view</h2>
+      <p class="quiet">What anyone can see on Sepolia: the transfer and, linked to it, a salted commitment. Without the salt, which travels encrypted, it reveals nothing.</p>
+      <p id="sepolia" class="quiet"></p>
+      <table id="public-table" hidden>
+        <thead><tr><th>Transfer</th><th>Commitment</th><th>Anchored</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="originator">
+      <h2>Originator institution, Switzerland</h2>
+      <p class="quiet">Leave fields empty to see what each rule requires. Swiss law accepts a customer number instead of the address; the EU regulation asks for more.</p>
+      <form id="message-form">
+        <label>Originator first name<input name="originatorFirstName" value="Test"></label>
+        <label>Originator last name<input name="originatorLastName" value="Muster (synthetic)"></label>
+        <label>Street<input name="street" value="Teststrasse"></label>
+        <label>Building number<input name="buildingNumber" value="1"></label>
+        <label>Town<input name="town" value="Zurich"></label>
+        <label>Country (two letters)<input name="country" value="CH"></label>
+        <label>Date of birth<input name="dateOfBirth" placeholder="YYYY-MM-DD"></label>
+        <label>Place of birth<input name="placeOfBirth"></label>
+        <label>Passport number<input name="nationalId" value="X0000000"></label>
+        <label>Customer number<input name="customerId" value="CUST-0001"></label>
+        <label>Beneficiary first name<input name="beneficiaryFirstName" value="Probe"></label>
+        <label>Beneficiary last name<input name="beneficiaryLastName" value="Beispiel (synthetic)"></label>
+        <label>Beneficiary institution<select name="to"></select></label>
+        <label>Amount, Sepolia ETH<input name="amount" value="0.0001"></label>
+        <div class="row line"><button type="button" id="check">check completeness</button><button type="submit">encrypt and send the message</button></div>
+      </form>
+      <dl id="checks" class="figures" hidden></dl>
+      <p id="originator-status" class="status" role="status"></p>
+    </section>
+
+    <section id="beneficiary">
+      <h2>Beneficiary institution and transfer</h2>
+      <p class="quiet">The receiving institution opens the message, checks it under its own rules and signs a receipt. Only an accepted message lets the originator send the transfer.</p>
+      <p id="no-transfers" class="quiet">No message yet.</p>
+      <table id="transfer-table" hidden>
+        <thead><tr><th>Message</th><th>To</th><th>Receipt</th><th>Transfer</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <dl id="message" class="figures identity" hidden></dl>
+      <p id="beneficiary-status" class="status" role="status"></p>
+    </section>
+
+    <section id="auditor">
+      <h2>Auditor</h2>
+      <p class="quiet">For each transfer: is there a receipt signed by the receiving institution, does it say "accepted", is its commitment the one anchored with the transaction, and did the transaction succeed? No message is opened.</p>
+      <div class="line"><button id="audit">audit all transfers</button></div>
+      <table id="audit-table" hidden>
+        <thead><tr><th>Message</th><th>Result</th><th>Findings</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="auditor-status" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <footer>Art. 10 GwV-FINMA, Art. 7 GwG, Art. 6, 8, 16 and 22 DSG and Art. 14 of Regulation (EU) 2023/1113 in full, in German and French: docs/LEGAL_BASIS.md.</footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

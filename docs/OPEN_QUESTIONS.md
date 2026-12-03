@@ -13,7 +13,9 @@ This list is meant to be read before each milestone. Items are removed only when
 - Field names follow IVMS101 (2020). IVMS101.2023 exists; the mapping should be checked against it.
 - Proof generation time per transfer must stay within seconds.
 - Both institutions must support the extension; without network effects it remains a bilateral improvement.
-- Choice of an audited HPKE implementation (RFC 9180) for end-to-end encryption.
+- End-to-end encryption: the pilot uses Node.js built-ins (X25519 as in RFC 9180 DHKEM, plus ML-KEM-768), not a full HPKE implementation. Interoperability with other institutions would need a common, standard format.
+- Would an auditor accept the receiver's signed receipt as evidence of completeness until the zero-knowledge proof exists?
+- Key directory: how institutions find and trust each other's encryption and signing keys (TRP, a registry, certificates).
 
 ## Common to all six projects
 

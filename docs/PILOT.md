@@ -9,10 +9,11 @@ The goal is a working proof of concept that shows the direction has real potenti
 
 ## Phase 1: Sepolia pilot (testnet, synthetic data only)
 
-- End-to-end encryption with an audited HPKE implementation (RFC 9180) between two test VASPs.
-- Completeness circuit in Circom, reproducing `src/completeness.js` exactly; proving time measured per transfer.
-- Anchor contract on Sepolia storing commitment and transaction hash.
-- Auditor check: verify a sample of transfers without any plaintext.
+- Done: end-to-end encryption between two test institutions (X25519 and ML-KEM-768, Node.js built-ins).
+- Done: signed receipts from the receiving institution, Swiss and EU rules.
+- Done: anchor contract on Sepolia storing commitment and transaction hash; real test transfers only after an accepted receipt.
+- Done: auditor check of every transfer without any plaintext.
+- To do: completeness circuit in Circom, reproducing `src/completeness.js` exactly; proving time measured per transfer.
 
 **Gate 1:** all tests green in CI, no personal data anywhere, a short pilot report added to `docs/`.
 
