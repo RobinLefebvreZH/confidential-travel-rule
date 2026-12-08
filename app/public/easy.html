@@ -4,72 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="session-token" content="__TOKEN__">
-  <title>Safe letter with money · Travel Rule Pilot</title>
+  <title>Travel Rule, step by step · Confidential Travel Rule Pilot</title>
   <link rel="stylesheet" href="/easy.css">
 </head>
 <body>
   <header>
-    <span class="brand">Safe letter with money</span>
+    <span class="brand">Travel Rule, step by step</span>
     <a href="/" class="switch">detailed view</a>
   </header>
 
   <main>
-    <p class="hello">When money moves between two banks, a letter must go with it: who sends, who receives. Only the receiving bank may read it. Let's try!</p>
+    <p class="hello">When crypto-assets move between two institutions, a message about the sender and the receiver must travel with them. Here, only the receiving institution can read it, and an auditor can still check every transfer.</p>
+
+
+    <section class="info" aria-labelledby="why">
+      <h2 id="why">Why it matters</h2>
+      <div class="facts">
+        <div><b>A strict rule, everywhere</b><p>Since 2019, FINMA has required sender and receiver details with every crypto-asset transfer between supervised institutions, with no minimum amount. The EU has applied the same rule since 30 December 2024, and the FATF is tightening the global standard by 2030.</p></div>
+        <div><b>Very sensitive data</b><p>Names, addresses and identity numbers, linked to blockchain addresses that stay public forever. Today these messages often pass through relays and hubs that can read them. Here, only the receiving institution can.</p></div>
+        <div><b>Proof without exposure</b><p>Auditors normally read the messages to check compliance. Here they verify every transfer from a signed receipt and an on-chain fingerprint, and see no personal data.</p></div>
+        <div><b>Built to last</b><p>The records must be kept for ten years. The encryption combines today's standard with NIST's post-quantum standard, so messages recorded now stay sealed later.</p></div>
+      </div>
+    </section>
 
     <ol class="path" aria-label="Steps">
-      <li id="dot-1" class="dot now"><span>1</span>Write</li>
-      <li id="dot-2" class="dot"><span>2</span>Lock</li>
-      <li id="dot-3" class="dot"><span>3</span>Answer</li>
-      <li id="dot-4" class="dot"><span>4</span>Send</li>
-      <li id="dot-5" class="dot"><span>5</span>Check</li>
+      <li id="dot-1" class="dot now"><span>1</span>Prepare</li>
+      <li id="dot-2" class="dot"><span>2</span>Encrypt</li>
+      <li id="dot-3" class="dot"><span>3</span>Receipt</li>
+      <li id="dot-4" class="dot"><span>4</span>Transfer</li>
+      <li id="dot-5" class="dot"><span>5</span>Audit</li>
     </ol>
 
     <section id="step-1" class="card blue">
-      <h2><span class="icon" aria-hidden="true">✉️</span> Write the letter</h2>
-      <p class="say">Test Muster sends a little money to Probe Beispiel. Pick a letter and a bank.</p>
-      <div class="pick" role="radiogroup" aria-label="Letter">
-        <button class="choice on" data-letter="full" role="radio" aria-checked="true"><b>Full letter</b><small>name, address, passport, customer number</small></button>
-        <button class="choice" data-letter="short" role="radio" aria-checked="false"><b>Short letter</b><small>name and customer number only</small></button>
-        <button class="choice" data-letter="empty" role="radio" aria-checked="false"><b>Empty letter</b><small>just the names</small></button>
+      <h2>Prepare the message</h2>
+      <p class="say">A synthetic client, Test Muster, sends 0.0001 test ether to Probe Beispiel. Choose how much the message says about the sender, and where the receiving institution is.</p>
+      <div class="pick" role="radiogroup" aria-label="Message">
+        <button class="choice on" data-letter="full" role="radio" aria-checked="true"><b>Complete</b><small>name, address, passport and customer number</small></button>
+        <button class="choice" data-letter="short" role="radio" aria-checked="false"><b>Minimal</b><small>name and customer number: enough in Switzerland</small></button>
+        <button class="choice" data-letter="empty" role="radio" aria-checked="false"><b>Incomplete</b><small>names only</small></button>
       </div>
-      <div class="pick" role="radiogroup" aria-label="Receiving bank" id="banks"></div>
-      <button id="write" class="big">Check the letter</button>
+      <div class="pick" role="radiogroup" aria-label="Receiving institution" id="banks"></div>
+      <button id="write" class="big">Check against the rules</button>
       <p id="say-1" class="answer" role="status"></p>
     </section>
 
     <section id="step-2" class="card purple" hidden>
-      <h2><span class="icon" aria-hidden="true">🔒</span> Lock it</h2>
-      <p class="say">We put the letter in a box only the receiving bank can open. Nobody else, not even us, can read it on the way.</p>
-      <button id="lock" class="big">Lock and send the letter</button>
+      <h2>Encrypt and send</h2>
+      <p class="say">The message is sealed with the receiving institution's public key. No relay, provider or blockchain observer can read it, and the seal is built to resist future quantum computers.</p>
+      <button id="lock" class="big">Encrypt and send</button>
       <p id="say-2" class="answer" role="status"></p>
     </section>
 
     <section id="step-3" class="card orange" hidden>
-      <h2><span class="icon" aria-hidden="true">📬</span> The bank answers</h2>
-      <p class="say">The receiving bank opens the box, reads the letter and signs a note: yes or no. The note has no names in it.</p>
-      <button id="answer" class="big">Let the bank open it</button>
+      <h2>Receiving institution</h2>
+      <p class="say">It opens the message, checks it under its own rules and signs a receipt: accepted or rejected. The receipt contains no personal data.</p>
+      <button id="answer" class="big">Open and answer</button>
       <p id="say-3" class="answer" role="status"></p>
     </section>
 
     <section id="step-4" class="card green" hidden>
-      <h2><span class="icon" aria-hidden="true">💸</span> Send the money</h2>
-      <p class="say">The bank said yes, so now the money can go. A fingerprint of the letter is saved on the blockchain, without any names.</p>
-      <button id="send" class="big">Send the money</button>
+      <h2>Transfer</h2>
+      <p class="say">Only after an accepted receipt does the value move. A salted fingerprint of the message is then recorded on-chain next to the transaction; it reveals nothing about the people involved.</p>
+      <button id="send" class="big">Send the transfer</button>
       <p id="say-4" class="answer" role="status"></p>
     </section>
 
     <section id="step-5" class="card teal" hidden>
-      <h2><span class="icon" aria-hidden="true">🔍</span> Check everything</h2>
-      <p class="say">A checker makes sure every money transfer had a good letter, without opening a single letter.</p>
-      <button id="check" class="big">Check all transfers</button>
+      <h2>Audit</h2>
+      <p class="say">The auditor verifies the signature of each receipt, its decision, the fingerprint on-chain and the transaction, without decrypting a single message.</p>
+      <button id="check" class="big">Audit all transfers</button>
       <p id="say-5" class="answer" role="status"></p>
     </section>
 
     <div class="again"><button id="again" class="small" hidden>Start again</button></div>
+
+    <section class="info" aria-labelledby="uses">
+      <h2 id="uses">Where it applies</h2>
+      <ul class="uses">
+        <li><b>Withdrawals to another platform.</b> A Swiss crypto bank sends a client's assets to an exchange in Germany and knows before sending whether the message meets the EU rule, not after a rejection.</li>
+        <li><b>Incoming deposits.</b> The receiving institution documents each decision in a signed receipt, which is exactly the risk-based handling of incomplete data that art. 10 al. 5 OBA-FINMA asks for.</li>
+        <li><b>Anti-money laundering audits.</b> An audit firm checks a sample, or every transfer, in fractions of a millisecond each, without taking personal data into its working papers.</li>
+        <li><b>Stablecoins and tokenised securities.</b> Transfers between custodians, issuers and brokers carry the required data without exposing clients on a public ledger.</li>
+        <li><b>Messaging networks.</b> A hub or protocol provider routes messages it cannot read, which reduces its own data protection and security risk.</li>
+        <li><b>Dialogue with supervisors.</b> Every transfer leaves verifiable evidence: message before money, signed acceptance, fingerprint on-chain.</li>
+      </ul>
+    </section>
+
     <p id="mode" class="mode"></p>
   </main>
 
-  <footer>Pretend people and test money only. Nothing here is real money or real data. Rules: Art. 10 GwV-FINMA and Art. 14 of Regulation (EU) 2023/1113, in full in docs/LEGAL_BASIS.md.</footer>
+  <footer>Synthetic data and test ether only. Rules: Art. 10 GwV-FINMA and Art. 14 of Regulation (EU) 2023/1113, in full in docs/LEGAL_BASIS.md.</footer>
   <script src="/easy.js" type="module"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@ async function api(path, body) {
   return data;
 }
 
-// Pretend people. The three letters differ only in how much they say about the sender.
+// Synthetic people. The three messages differ only in how much they say about the sender.
 const BASE = {
   originatorFirstName: 'Test', originatorLastName: 'Muster (synthetic)',
   beneficiaryFirstName: 'Probe', beneficiaryLastName: 'Beispiel (synthetic)', amount: '0.0001',
@@ -86,66 +86,66 @@ $('write').onclick = () => busy(async () => {
     const swiss = checks[0];
     const eu = checks[1];
     if (!swiss.complete) {
-      say(1, '✗ This letter is missing something. The law says it cannot be sent.', 'no', [`Missing: ${swiss.missing.join('; ')}`, 'Try the full letter.']);
+      say(1, 'Incomplete under Swiss law: the message may not be sent (art. 10 OBA-FINMA).', 'no', [`Missing: ${swiss.missing.join('; ')}`]);
       return;
     }
     if (eu && !eu.complete) {
-      say(1, '⚠ Good enough for Switzerland, but the bank in Germany will want more.', 'warn', [`Germany also needs: ${eu.missing.join('; ')}`, 'You can still send it and see what the bank says.']);
+      say(1, 'Complete under Swiss law, but not under the EU rule the German institution applies (art. 14 TFR).', 'warn', [`The EU rule also requires: ${eu.missing.join('; ')}`, 'It can still be sent; expect a rejection.']);
     } else {
-      say(1, '✓ The letter has everything it needs.', 'yes');
+      say(1, eu ? 'Complete under Swiss and EU rules.' : 'Complete under Swiss law.', 'yes');
     }
     go(2);
   } catch (e) { say(1, e.message, 'no'); }
 });
 
 $('lock').onclick = () => busy(async () => {
-  say(2, 'Locking…', 'wait');
+  say(2, 'Encrypting…', 'wait');
   try {
     const r = await api('transfers', form());
-    if (r.blocked) { say(2, '✗ Not sent: the letter is missing something.', 'no', [r.blocked]); return; }
+    if (r.blocked) { say(2, 'Not sent: incomplete under Swiss law.', 'no', [r.blocked]); return; }
     state.transferId = r.transferId;
-    say(2, '✓ Locked and sent. Only the receiving bank has the key.', 'yes', [`Letter number ${r.transferId}`]);
+    say(2, 'Encrypted and sent. Only the receiving institution can open it.', 'yes', [`Message ${r.transferId}, fingerprint ${r.commitment.slice(0, 16)}…`]);
     go(3);
   } catch (e) { say(2, e.message, 'no'); }
 });
 
 $('answer').onclick = () => busy(async () => {
-  say(3, 'The bank is reading…', 'wait');
+  say(3, 'Opening and checking…', 'wait');
   try {
     const r = await api(`transfers/${state.transferId}/receive`, {});
     if (r.blocked) { say(3, r.blocked, 'no'); return; }
     if (r.receipt.decision !== 'accepted') {
-      say(3, '👎 The bank said no. So the money stays home.', 'no', [`They need: ${missingOf(r.receipt.checks).join('; ')}`, 'Start again with the full letter.']);
+      say(3, 'Rejected and signed. No transfer may follow.', 'no', [`Missing under its rules: ${missingOf(r.receipt.checks).join('; ')}`]);
       return;
     }
-    say(3, '👍 The bank said yes and signed its note.', 'yes', ['The note says "accepted" and has no names in it.']);
+    say(3, 'Accepted and signed.', 'yes', ['The receipt names the message and its fingerprint, not the people.']);
     if (SEPOLIA) go(4);
-    else { say(4, 'Practice mode: no test money moves without Sepolia (see README).', 'wait'); go(5); }
+    else { say(4, 'Local mode: no transfer without Sepolia (see README).', 'wait'); go(5); }
   } catch (e) { say(3, e.message, 'no'); }
 });
 
 $('send').onclick = () => busy(async () => {
-  say(4, 'Sending the money, then saving the fingerprint… this takes about half a minute.', 'wait');
+  say(4, 'Sending the transfer, then recording the fingerprint. About half a minute…', 'wait');
   try {
     const r = await api(`transfers/${state.transferId}/execute`, {});
     if (r.blocked) { say(4, r.blocked, 'no'); return; }
     const [tx, anchor] = r.txs ?? [];
     const parts = [];
-    if (tx) parts.push([link(tx, 'see the money transfer')]);
-    if (anchor) parts.push([link(anchor, 'see the saved fingerprint')]);
-    say(4, '✓ Money sent and fingerprint saved.', 'yes', parts);
+    if (tx) parts.push([link(tx, 'transfer on the explorer')]);
+    if (anchor) parts.push([link(anchor, 'fingerprint on the explorer')]);
+    say(4, 'Transfer sent and fingerprint recorded.', 'yes', parts);
     go(5);
-  } catch (e) { say(4, `Something went wrong: ${e.message}. Press the button again.`, 'no'); }
+  } catch (e) { say(4, `${e.message}. Press the button again: it will not send the transfer twice.`, 'no'); }
 });
 
 $('check').onclick = () => busy(async () => {
-  say(5, 'Checking…', 'wait');
+  say(5, 'Auditing…', 'wait');
   try {
     const rows = (await api('audit', {})).filter((x) => x.ok !== null);
-    if (!rows.length) { say(5, 'Nothing to check yet: no money has moved.', 'wait', ['No letter was opened.']); return; }
+    if (!rows.length) { say(5, 'No executed transfer to audit yet.', 'wait'); return; }
     const good = rows.filter((x) => x.ok).length;
-    if (good === rows.length) say(5, `🎉 All good! ${good} of ${rows.length} transfers had a good letter.`, 'yes', ['And nobody opened a single letter to check it.']);
-    else say(5, `${good} of ${rows.length} transfers are fine. Some need a look.`, 'no', rows.filter((x) => !x.ok).map((x) => `${x.transferId}: ${x.findings.join('; ')}`));
+    if (good === rows.length) say(5, `${good} of ${rows.length} executed transfers compliant.`, 'yes', ['No message was decrypted.']);
+    else say(5, `${good} of ${rows.length} executed transfers compliant.`, 'no', rows.filter((x) => !x.ok).map((x) => `${x.transferId}: ${x.findings.join('; ')}`));
   } catch (e) { say(5, e.message, 'no'); }
 });
 
@@ -158,7 +158,7 @@ SEPOLIA = Boolean(s.sepolia);
 $('banks').replaceChildren(...s.receivers.map((r) => {
   const b = document.createElement('button');
   b.className = 'choice'; b.dataset.bank = r.id; b.setAttribute('role', 'radio');
-  const t = document.createElement('b'); t.textContent = r.country === 'CH' ? '🇨🇭 Bank in Switzerland' : '🇩🇪 Bank in Germany';
+  const t = document.createElement('b'); t.textContent = r.country === 'CH' ? 'Institution in Switzerland' : 'Institution in Germany';
   const sm = document.createElement('small'); sm.textContent = r.name;
   b.append(t, sm);
   b.onclick = () => { state.bank = r.id; choose($('banks'), 'bank', r.id); reset(); };
@@ -166,5 +166,5 @@ $('banks').replaceChildren(...s.receivers.map((r) => {
 }));
 state.bank = s.receivers[0].id;
 choose($('banks'), 'bank', state.bank);
-$('mode').textContent = SEPOLIA ? 'Test money on the Sepolia test network.' : 'Practice mode: no test money moves.';
+$('mode').textContent = SEPOLIA ? 'Transfers use test ether on the Sepolia test network.' : 'Local mode: messages and receipts only, no transfer.';
 go(1);
