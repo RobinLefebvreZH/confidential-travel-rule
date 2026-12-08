@@ -1,0 +1,60 @@
+:root {
+  --ink: #1f2a36; --soft: #5b6775; --line: #e3e8ee;
+  --blue: #e8f1fb; --blue-b: #3d7cc9; --purple: #f1ecfa; --purple-b: #7b5cc4;
+  --orange: #fdf1e6; --orange-b: #d9822b; --green: #e8f6ec; --green-b: #2f9a57;
+  --teal: #e6f6f5; --teal-b: #23938c; --red: #fdecec; --red-b: #c8453b;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #fbfcfe; color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; }
+.brand { font-weight: 700; font-size: 18px; }
+.switch { color: var(--soft); font-size: 13px; text-decoration: none; border-bottom: 1px solid var(--line); }
+main { max-width: 760px; margin: 0 auto; padding: 8px 24px 40px; }
+.hello { font-size: 21px; line-height: 1.45; margin: 12px 0 26px; }
+
+.path { list-style: none; display: flex; justify-content: space-between; margin: 0 0 26px; gap: 6px; }
+.dot { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; color: var(--soft); }
+.dot span { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #eef1f5; font-weight: 700; color: var(--soft); }
+.dot.now span { background: var(--blue-b); color: #fff; box-shadow: 0 0 0 6px var(--blue); }
+.dot.now { color: var(--ink); font-weight: 700; }
+.dot.done span { background: var(--green-b); color: #fff; }
+.dot.done span::after { content: "✓"; }
+.dot.done span { font-size: 0; }
+.dot.done span::after { font-size: 20px; }
+
+.card { border-radius: 22px; padding: 26px 26px 22px; margin-bottom: 18px; border: 2px solid transparent; }
+.card h2 { font-size: 24px; margin-bottom: 8px; }
+.icon { margin-right: 4px; }
+.say { color: var(--soft); margin-bottom: 18px; }
+.blue { background: var(--blue); border-color: #cfe0f4; }
+.purple { background: var(--purple); border-color: #ddd2f2; }
+.orange { background: var(--orange); border-color: #f6dbc0; }
+.green { background: var(--green); border-color: #c8e8d2; }
+.teal { background: var(--teal); border-color: #c4e7e4; }
+
+.pick { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.choice { font: inherit; text-align: left; cursor: pointer; flex: 1 1 180px; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; color: var(--ink); }
+.choice b { display: block; font-size: 17px; }
+.choice small { display: block; color: var(--soft); font-size: 13px; margin-top: 2px; }
+.choice.on { border-color: var(--blue-b); box-shadow: 0 0 0 4px #d6e5f7; }
+.choice:focus-visible, .big:focus-visible, .small:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.big { font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; border: 0; border-radius: 999px; padding: 16px 30px; color: #fff; background: var(--blue-b); }
+.purple .big { background: var(--purple-b); }
+.orange .big { background: var(--orange-b); }
+.green .big { background: var(--green-b); }
+.teal .big { background: var(--teal-b); }
+.big:disabled { opacity: 0.45; cursor: default; }
+.small { font: inherit; font-size: 15px; cursor: pointer; border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 22px; color: var(--ink); }
+.again { text-align: center; margin: 8px 0 18px; }
+
+.answer { margin-top: 16px; font-size: 18px; min-height: 1px; }
+.answer.yes { background: #fff; border-left: 6px solid var(--green-b); border-radius: 12px; padding: 12px 14px; }
+.answer.no { background: #fff; border-left: 6px solid var(--red-b); border-radius: 12px; padding: 12px 14px; }
+.answer.wait { color: var(--soft); }
+.answer small { display: block; color: var(--soft); font-size: 13px; margin-top: 6px; overflow-wrap: anywhere; }
+.answer a { color: var(--ink); }
+.mode { text-align: center; color: var(--soft); font-size: 13px; }
+footer { max-width: 760px; margin: 0 auto; padding: 0 24px 34px; color: var(--soft); font-size: 12px; }
+@media (max-width: 560px) { .dot { font-size: 12px; } .dot span { width: 36px; height: 36px; } .hello { font-size: 18px; } }
+.answer.warn { background: #fff; border-left: 6px solid var(--orange-b); border-radius: 12px; padding: 12px 14px; }

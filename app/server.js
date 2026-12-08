@@ -13,6 +13,8 @@ const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), 'public');
 const STATIC = {
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
+  '/easy.js': ['easy.js', 'text/javascript; charset=utf-8'],
+  '/easy.css': ['easy.css', 'text/css; charset=utf-8'],
 };
 const HEADERS = {
   'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -41,6 +43,7 @@ async function readJson(req) {
 
 export function createApp({ service, explorer = 'https://sepolia.etherscan.io', token = randomBytes(32).toString('hex') }) {
   const html = readFileSync(join(PUBLIC, 'index.html'), 'utf8').replace('__TOKEN__', token);
+  const easy = readFileSync(join(PUBLIC, 'easy.html'), 'utf8').replace('__TOKEN__', token);
   const tokenBuf = Buffer.from(token);
   let hosts = [];
 
@@ -49,6 +52,7 @@ export function createApp({ service, explorer = 'https://sepolia.etherscan.io', 
       if (!hosts.includes(req.headers.host)) return send(res, 421, { error: 'Unexpected host' });
       const url = new URL(req.url, 'http://localhost');
       if (req.method === 'GET' && url.pathname === '/') return send(res, 200, html, 'text/html; charset=utf-8');
+      if (req.method === 'GET' && url.pathname === '/easy') return send(res, 200, easy, 'text/html; charset=utf-8');
       if (req.method === 'GET' && STATIC[url.pathname]) {
         const [file, type] = STATIC[url.pathname];
         return send(res, 200, readFileSync(join(PUBLIC, file), 'utf8'), type);

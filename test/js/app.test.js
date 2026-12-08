@@ -173,3 +173,16 @@ test('requests without the session token, or for another host, are refused', asy
     assert.equal(status, 421);
   } finally { await app.close(); }
 });
+
+test('the simple view is served with the session token, under the same strict headers', async () => {
+  const { app, port } = await start();
+  try {
+    const page = await fetch(`http://127.0.0.1:${port}/easy`);
+    const html = await page.text();
+    assert.equal(page.status, 200);
+    assert.ok(html.includes(app.token));
+    assert.match(page.headers.get('content-security-policy'), /script-src 'self'/);
+    assert.ok(!/style="|<script>/.test(html), 'no inline style or script, so the policy can stay strict');
+    for (const f of ['/easy.js', '/easy.css']) assert.equal((await fetch(`http://127.0.0.1:${port}${f}`)).status, 200);
+  } finally { await app.close(); }
+});

@@ -57,7 +57,11 @@ forge test
 npm run ui
 ```
 
-`npm run ui` works without any setting: messages, checks and receipts run locally, without transfers. It prints `http://127.0.0.1:8792`. From that page:
+`npm run ui` works without any setting: messages, checks and receipts run locally, without transfers. It prints `http://127.0.0.1:8792`.
+
+**Simple view:** `http://127.0.0.1:8792/easy` shows the same steps one at a time, in plain words and colours, for a first look or a demonstration: pick a full, short or empty letter and a bank in Switzerland or Germany, then lock, answer, send and check. It uses the same interface and the same safeguards as the detailed view.
+
+**Detailed view**, from `http://127.0.0.1:8792`:
 
 1. **check completeness** (originator): the Swiss rule, plus the EU rule when the receiver is in Germany. Empty a few fields to see the difference;
 2. **encrypt and send the message**: refused if incomplete under Swiss law; otherwise committed and encrypted for the receiving institution;

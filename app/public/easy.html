@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session-token" content="__TOKEN__">
+  <title>Safe letter with money · Travel Rule Pilot</title>
+  <link rel="stylesheet" href="/easy.css">
+</head>
+<body>
+  <header>
+    <span class="brand">Safe letter with money</span>
+    <a href="/" class="switch">detailed view</a>
+  </header>
+
+  <main>
+    <p class="hello">When money moves between two banks, a letter must go with it: who sends, who receives. Only the receiving bank may read it. Let's try!</p>
+
+    <ol class="path" aria-label="Steps">
+      <li id="dot-1" class="dot now"><span>1</span>Write</li>
+      <li id="dot-2" class="dot"><span>2</span>Lock</li>
+      <li id="dot-3" class="dot"><span>3</span>Answer</li>
+      <li id="dot-4" class="dot"><span>4</span>Send</li>
+      <li id="dot-5" class="dot"><span>5</span>Check</li>
+    </ol>
+
+    <section id="step-1" class="card blue">
+      <h2><span class="icon" aria-hidden="true">✉️</span> Write the letter</h2>
+      <p class="say">Test Muster sends a little money to Probe Beispiel. Pick a letter and a bank.</p>
+      <div class="pick" role="radiogroup" aria-label="Letter">
+        <button class="choice on" data-letter="full" role="radio" aria-checked="true"><b>Full letter</b><small>name, address, passport, customer number</small></button>
+        <button class="choice" data-letter="short" role="radio" aria-checked="false"><b>Short letter</b><small>name and customer number only</small></button>
+        <button class="choice" data-letter="empty" role="radio" aria-checked="false"><b>Empty letter</b><small>just the names</small></button>
+      </div>
+      <div class="pick" role="radiogroup" aria-label="Receiving bank" id="banks"></div>
+      <button id="write" class="big">Check the letter</button>
+      <p id="say-1" class="answer" role="status"></p>
+    </section>
+
+    <section id="step-2" class="card purple" hidden>
+      <h2><span class="icon" aria-hidden="true">🔒</span> Lock it</h2>
+      <p class="say">We put the letter in a box only the receiving bank can open. Nobody else, not even us, can read it on the way.</p>
+      <button id="lock" class="big">Lock and send the letter</button>
+      <p id="say-2" class="answer" role="status"></p>
+    </section>
+
+    <section id="step-3" class="card orange" hidden>
+      <h2><span class="icon" aria-hidden="true">📬</span> The bank answers</h2>
+      <p class="say">The receiving bank opens the box, reads the letter and signs a note: yes or no. The note has no names in it.</p>
+      <button id="answer" class="big">Let the bank open it</button>
+      <p id="say-3" class="answer" role="status"></p>
+    </section>
+
+    <section id="step-4" class="card green" hidden>
+      <h2><span class="icon" aria-hidden="true">💸</span> Send the money</h2>
+      <p class="say">The bank said yes, so now the money can go. A fingerprint of the letter is saved on the blockchain, without any names.</p>
+      <button id="send" class="big">Send the money</button>
+      <p id="say-4" class="answer" role="status"></p>
+    </section>
+
+    <section id="step-5" class="card teal" hidden>
+      <h2><span class="icon" aria-hidden="true">🔍</span> Check everything</h2>
+      <p class="say">A checker makes sure every money transfer had a good letter, without opening a single letter.</p>
+      <button id="check" class="big">Check all transfers</button>
+      <p id="say-5" class="answer" role="status"></p>
+    </section>
+
+    <div class="again"><button id="again" class="small" hidden>Start again</button></div>
+    <p id="mode" class="mode"></p>
+  </main>
+
+  <footer>Pretend people and test money only. Nothing here is real money or real data. Rules: Art. 10 GwV-FINMA and Art. 14 of Regulation (EU) 2023/1113, in full in docs/LEGAL_BASIS.md.</footer>
+  <script src="/easy.js" type="module"></script>
+</body>
+</html>
