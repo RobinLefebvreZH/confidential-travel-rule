@@ -49,15 +49,12 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 24px 40px; }
 .again { text-align: center; margin: 8px 0 18px; }
 
 .answer { margin-top: 16px; font-size: 18px; min-height: 1px; }
-.answer.yes { background: #fff; border-left: 6px solid var(--green-b); border-radius: 12px; padding: 12px 14px; }
-.answer.no { background: #fff; border-left: 6px solid var(--red-b); border-radius: 12px; padding: 12px 14px; }
 .answer.wait { color: var(--soft); }
 .answer small { display: block; color: var(--soft); font-size: 13px; margin-top: 6px; overflow-wrap: anywhere; }
 .answer a { color: var(--ink); }
 .mode { text-align: center; color: var(--soft); font-size: 13px; }
 footer { max-width: 760px; margin: 0 auto; padding: 0 24px 34px; color: var(--soft); font-size: 12px; }
 @media (max-width: 560px) { .dot { font-size: 12px; } .dot span { width: 36px; height: 36px; } .hello { font-size: 18px; } }
-.answer.warn { background: #fff; border-left: 6px solid var(--orange-b); border-radius: 12px; padding: 12px 14px; }
 
 .info { background: #fff; border: 2px solid var(--line); border-radius: 22px; padding: 24px 26px; margin: 0 0 26px; }
 .info h2 { font-size: 20px; margin-bottom: 14px; }
@@ -68,3 +65,13 @@ footer { max-width: 760px; margin: 0 auto; padding: 0 24px 34px; color: var(--so
 .uses li { font-size: 15px; color: var(--soft); padding-left: 14px; border-left: 4px solid var(--teal-b); }
 .uses li b { color: var(--ink); }
 @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+
+/* Result bubbles: a round icon instead of a coloured bar. */
+.answer.yes, .answer.no, .answer.warn { position: relative; background: #fff; border-radius: 14px; padding: 12px 14px 12px 52px; }
+.answer.yes::before, .answer.no::before, .answer.warn::before {
+  position: absolute; left: 14px; top: 11px; width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; font-weight: 700; line-height: 1;
+}
+.answer.yes::before { content: "\2713"; background: var(--green-b); }
+.answer.no::before { content: "\2715"; background: var(--red-b); }
+.answer.warn::before { content: "!"; background: var(--orange-b); }
