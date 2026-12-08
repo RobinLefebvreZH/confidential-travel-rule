@@ -53,7 +53,6 @@ function go(step) {
     $(`step-${i}`).hidden = i > step;
   }
   $('again').hidden = step === 1;
-  $(`step-${step}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function lock(on) { document.querySelectorAll('button').forEach((b) => { b.disabled = on; }); }
