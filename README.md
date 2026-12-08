@@ -49,8 +49,8 @@ docs/                 architecture, legal basis, sources, open questions, pilot 
 Requires **Node.js 24.7 or later** (ML-KEM-768 in `node:crypto`; with nvm: `nvm install 24`), and [Foundry](https://getfoundry.sh/) for the contract. No npm dependency.
 
 ```bash
-git clone https://github.com/RobinLefebvreZH/10-confidential-travel-rule.git
-cd 10-confidential-travel-rule
+git clone https://github.com/RobinLefebvreZH/confidential-travel-rule.git
+cd confidential-travel-rule
 git submodule update --init --depth 1
 npm test
 forge test
