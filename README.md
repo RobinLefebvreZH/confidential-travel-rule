@@ -8,7 +8,7 @@ End-to-end encrypted travel rule messages with verifiable completeness (Art. 10 
 
 Since 2019, FINMA requires that originator and beneficiary information travel with every crypto-asset transfer between supervised institutions, without any threshold. The data must reach the beneficiary's institution, but nobody else. This project prepares an end-to-end encrypted travel rule message, checks its completeness against Swiss and EU rules, and commits to it so that an auditor can later verify, without reading it, that every transfer carried a complete message.
 
-The design follows the working paper *A Confidential Travel Rule* by Robin Gregory Lefebvre (November 2026), included in [docs/paper/](docs/paper/) as PDF and Word files.
+The design follows the working paper *A Confidential Travel Rule: End-to-End Encrypted Originator Data, Signed Receipts and Audit Without Plaintext Between Swiss and EU Crypto-Asset Service Providers* by Robin Lefebvre, included in [docs/paper/](docs/paper/) as PDF and Word files, with the provisions it cites in full in French. It is an ongoing working paper, updated as regulation and technology evolve.
 
 ## Goal
 
@@ -71,11 +71,11 @@ Three Foundry keystores: the owner of the anchor (the originator institution), t
 
 ```bash
 cp .env.example .env
-forge script script/Deploy.s.sol --rpc-url sepolia --account pilot-admin --broadcast --slow --skip-simulation --with-gas-price 100000 --priority-gas-price 10000
+forge script script/Deploy.s.sol --rpc-url sepolia --account pilot-admin --broadcast --slow --skip-simulation --priority-gas-price 10000
 npm run ui
 ```
 
-Fill in `SEPOLIA_RPC_URL` in `.env` first (the same Alchemy URL as the other pilots). The sending wallet needs a little Sepolia ETH; each transfer moves at most 0.001. At startup, the interface asks for the keystore passwords and checks that the first account owns the anchor. If the anchoring fails after the transfer was sent, the same button anchors it later without sending a second transfer.
+Deploy only once: if `deployments/sepolia.json` already exists, the anchor is deployed and recorded, and the interface uses that address. The command sets no fee cap, because Sepolia's base fee varies by several orders of magnitude from one day to the next. Fill in `SEPOLIA_RPC_URL` in `.env` first (the same Alchemy URL as the other pilots). The sending wallet needs a little Sepolia ETH; each transfer moves at most 0.001. At startup, the interface asks for the keystore passwords and checks that the first account owns the anchor. If the anchoring fails after the transfer was sent, the same button anchors it later without sending a second transfer.
 
 ## Design decisions
 
@@ -126,4 +126,4 @@ Code and documentation are licensed under the [Apache License 2.0](LICENSE). The
 
 ## Author
 
-Robin Gregory Lefebvre, Zurich. [github.com/RobinLefebvreZH](https://github.com/RobinLefebvreZH)
+Robin Lefebvre, Zurich. [github.com/RobinLefebvreZH](https://github.com/RobinLefebvreZH)

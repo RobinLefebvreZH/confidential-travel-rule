@@ -1,0 +1,7 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contracts": {
+    "travelRuleAnchor": "0x6b12c2a070716f7cdcf93d02e47dc13b3ae42320"
+  }
+}

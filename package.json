@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "End-to-end encrypted travel rule messages with verifiable completeness (Art. 10 AMLO-FINMA, EU TFR).",
   "license": "Apache-2.0",
-  "author": "Robin Gregory Lefebvre (https://github.com/RobinLefebvreZH)",
+  "author": "Robin Lefebvre (https://github.com/RobinLefebvreZH)",
   "repository": {
     "type": "git",
     "url": "https://github.com/RobinLefebvreZH/10-confidential-travel-rule.git"

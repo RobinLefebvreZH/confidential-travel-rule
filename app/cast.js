@@ -10,11 +10,21 @@ const exec = promisify(execFile);
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
 
 // The most useful line of cast's error output: Foundry may print warnings (for example about
-// .env) after the actual error, so lines starting with "Warning" are skipped. The RPC URL, which
-// contains an API key, is removed.
-export function castError(stderr, rpcUrl) {
-  const lines = String(stderr || '').split('\n').map((l) => l.trim()).filter(Boolean);
-  const pick = lines.find((l) => /^error/i.test(l)) ?? lines.filter((l) => !/^warning/i.test(l)).pop() ?? 'cast failed';
+// .env) after the actual error, so lines starting with "Warning" are skipped. If stderr holds no
+// error, stdout is searched too, and failing that the exit code, signal or timeout is reported,
+// so that the interface never shows a bare "cast failed". The RPC URL, which contains an API key,
+// is removed from everything returned.
+export function castError(stderr, rpcUrl, { stdout = '', code, signal, killed, timeoutMs } = {}) {
+  const lines = (text) => String(text || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  const err = lines(stderr);
+  const out = lines(stdout);
+  let pick = err.find((l) => /^error/i.test(l)) ?? out.find((l) => /^error/i.test(l))
+    ?? err.filter((l) => !/^warning/i.test(l)).pop();
+  if (!pick) {
+    if (killed || signal) pick = timeoutMs ? `cast did not finish within ${timeoutMs / 1000} s and was stopped` : `cast was stopped (${signal ?? 'killed'})`;
+    else if (code !== undefined && code !== null) pick = `cast exited with code ${code} without an error message`;
+    else pick = 'cast failed without an error message';
+  }
   return rpcUrl ? pick.split(rpcUrl).join('[rpc]') : pick;
 }
 
@@ -40,7 +50,7 @@ export class Cast {
     try {
       return (await exec(this.#cast, args, { timeout, maxBuffer: 4 * 1024 * 1024 })).stdout;
     } catch (err) {
-      throw new Error(castError(err.stderr, this.#rpcUrl));
+      throw new Error(castError(err.stderr, this.#rpcUrl, { stdout: err.stdout, code: err.code, signal: err.signal, killed: err.killed, timeoutMs: timeout }));
     }
   }
 
