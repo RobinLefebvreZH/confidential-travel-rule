@@ -81,6 +81,8 @@ npm run ui
 
 Deploy only once: if `deployments/sepolia.json` already exists, the anchor is deployed and recorded, and the interface uses that address. The command sets no fee cap, because Sepolia's base fee varies by several orders of magnitude from one day to the next. Fill in `SEPOLIA_RPC_URL` in `.env` first (the same Alchemy URL as the other pilots). The sending wallet needs a little Sepolia ETH; each transfer moves at most 0.001. At startup, the interface asks for the keystore passwords and checks that the first account owns the anchor. If the anchoring fails after the transfer was sent, the same button anchors it later without sending a second transfer.
 
+The pilot's anchor is [0x6b12c2a070716F7cdCf93D02E47dc13B3aE42320](https://sepolia.etherscan.io/address/0x6b12c2a070716F7cdCf93D02E47dc13B3aE42320#code). A second copy, [0x609d14189E356cA2177C20db4d56618fd3782E5F](https://sepolia.etherscan.io/address/0x609d14189E356cA2177C20db4d56618fd3782E5F#code), was deployed by mistake during the first run and is not used. The source code of both is verified on Etherscan: each link opens the **Contract** tab, where the published source can be read and compared with this repository.
+
 ## Design decisions
 
 - **Signed receipt now, zero-knowledge proof later.** The receiving institution must read the message anyway, so its signed statement that the message was complete is a strong and simple proof for an auditor. A zero-knowledge circuit would make even that trust unnecessary, but it is new cryptographic code that needs a trusted setup and an audit. It stays the next step, specified in `circuits/README.md`.
